@@ -39,15 +39,17 @@ OPPO、一加和真我同属 OPPO 体系，适配机型共享 [ColorOS](https://
 
 ## 第一次安装
 
+**已安装 rc1 或分体版的用户请勿直接覆盖安装。** rc2 更新了跨屏小窗调节，通信共享功能保持不变。
+
 下面的操作都在酷派阔直板上完成。**先断开和手机的互联，第二次重启后再连接。**
 
 ### 1. 用 KernelSU 安装，重启一次
 
-[下载 CPDAY11-V16-Connect-0.6.0-rc1.zip（8.3 MiB）](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/download/v0.6.0-rc1/CPDAY11-V16-Connect-0.6.0-rc1.zip)
+[下载 CPDAY11-V16-Connect-0.6.0-rc2.zip（8.6 MiB）](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/download/v0.6.0-rc2/CPDAY11-V16-Connect-0.6.0-rc2.zip)
 
 用机主账号打开 **KernelSU → 模块**，选中刚下载的 ZIP，直接安装。看到安装成功后，用电源菜单重启酷派阔直板。
 
-不用解压，也不用另外找 APK。包里已经带了两个插件。如果从 [发布页](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.0-rc1) 下载，选上面这个文件名，别选 `Source code`。
+不用解压，也不用另外找 APK。包里已经带了两个插件。如果从 [发布页](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.0-rc2) 下载，选上面这个文件名，别选 `Source code`。
 
 ### 2. 打开 LSPosed，启用两个插件
 
@@ -56,7 +58,7 @@ OPPO、一加和真我同属 OPPO 体系，适配机型共享 [ColorOS](https://
 | 插件名称 | 作用域只勾这一项 |
 | --- | --- |
 | CPDAY11 通信共享 | 电话服务（`com.android.phone`） |
-| 跨屏小窗调节 | 平板互联服务（`com.oplus.padconnect`） |
+| 跨屏小窗调节 0.3.8 | 平板互联服务（`com.oplus.padconnect`） |
 
 如果只找到一个插件，先别往下做。到系统应用管理里检查两个插件是否都装好了，再看看 KernelSU 的安装记录有没有报错。
 
@@ -78,7 +80,8 @@ OPPO、一加和真我同属 OPPO 体系，适配机型共享 [ColorOS](https://
 ## 试一下能不能用
 
 - **投屏和反控**　打开「手机投屏」，在酷派阔直板的投屏窗口里滑动，看看手机画面会不会跟着动。
-- **放大和全屏**　拖动窗口四角可以等比缩放。点「⋮ → 完全全屏」铺满屏幕。想退出时，从屏幕边缘往里滑一段，停约 0.3 秒，等退出按钮出现。
+- **放大和全屏**　拖动窗口四角可以等比缩放。点「⋮ → 完全全屏」铺满屏幕。小窗顶部会避开状态栏。
+- **全屏菜单**　点黑边上的「⋯」可退出全屏、撑满、收起或退出投屏。按钮闲置 3 秒后会变淡。黑边太窄时按钮会隐藏，从屏幕边缘往里滑一段，停约 0.3 秒也能调出退出按钮。
 - **共享上网**　确认酷派阔直板没在用其他能上网的 Wi-Fi，打开一个没访问过的网页。断开互联、重新连接，再试一次。
 - **接电话和收短信**　等手机空闲，再点一次 KernelSU 里这个模块的「操作」查看状态。看到「虚拟 IMS 已接管」后，用第三台手机给已连接的手机打电话。在酷派阔直板上接听，确认双方都听得到声音。再给同一个号码发条普通短信，看看酷派阔直板能否收到。
 
@@ -116,8 +119,8 @@ sh /data/adb/modules/cpday11_dmtp_check/mode.sh base
 <details>
 <summary>核对下载文件</summary>
 
-- 文件名为 `CPDAY11-V16-Connect-0.6.0-rc1.zip`，共 8,688,908 字节。
-- SHA-256 为 `9d00b95ef7da6f7a2c7d2cc721dc3eb3a861e858fe0aa3d6c96916b9eb63816d`。
+- 文件名为 `CPDAY11-V16-Connect-0.6.0-rc2.zip`，共 9,045,430 字节。
+- SHA-256 为 `1455ba9ee54853eb594ad738e5b4fd95f6b49495f0eb340d3af77beaf1abc344`。
 
 第三方固件组件与驱动保留各自的权利归属。
 
