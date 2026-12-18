@@ -12,7 +12,7 @@ OPPO、一加和真我同属 OPPO 体系，适配机型共享 [ColorOS](https://
 ## 安装前，先确认酷派阔直板满足这四项
 
 - [ ] 机型是 CPDAY11，已经刷了酷安作者「薯条也变成了土豆」发布的 [《Color OS17正式版（Pad+手机融合版）》](https://www.coolapk.com/feed/75577242)。
-- [ ] 系统版本为 **V16**。还在 V13、V14 或 V15 的用户，请先看 [升级到 V16 的步骤与 OTA 下载](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/ota-v16)。V10–V12 缺少起始包，V17 暂不适用。
+- [ ] 系统版本为 **V16**。还在 V13、V14 或 V15 的用户，请先看 [升级到 V16 的步骤与 OTA 下载](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/ota-v16)。V10–V12 缺少起始包。**使用本增强包请停在 V16。** [V17 仅供测试，升级前须清退旧模块，来电和短信共享未验证](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/ota-v17)。
 - [ ] 已用 **KernelSU 获取 Root 权限**，LSPosed 也能正常使用。只装管理器还不够，KernelSU 管理器和内核端都需要 3.3.2 或更高版本。
 - [ ] 当前在 **A 槽**，已切到**平板模式**，没有插实体 SIM 卡。如果在 B 槽，请先停下，别为了安装手动切槽。
 
