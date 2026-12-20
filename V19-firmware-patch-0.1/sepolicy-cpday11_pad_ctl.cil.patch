@@ -1,0 +1,9 @@
+# 建议追加到 V19 最终合并的 system_ext/vendor sepolicy CIL 中
+# 不能只把文本放进未参与编译的文件，也不能只靠 /data/adb 叠加。
+
+(allow init cpday11_pad_ctl (process (transition siginh rlimitinh)))
+(dontaudit init cpday11_pad_ctl (process (noatsecure)))
+
+# 下面一条要在作者的完整 V19 policy 编译环境中确认后再加。
+# 之前的 KernelSU 规则没有解决问题，先确认脚本实际标签为 cpday11_pad_ctl_exec。
+# (allow init cpday11_pad_ctl (process2 (nosuid_transition)))

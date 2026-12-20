@@ -1,0 +1,9 @@
+# V19 的 cpday11_connect.rc 不建议换回 V18。
+# 保留现有 V19 服务和触发器：
+# - cpday11_vril0_ims / cpday11_vril1_ims
+# - sys.cpday11.vims_cmd=stop_all
+# - sys.cpday11.vims_cmd=stop_ims
+# - sys.cpday11.vims_cmd=start_ims
+# - sys.cpday11.vims_cmd=start_mtk
+# - sys.cpday11.vims_cmd=start_stock
+# 先修 cpday11_post_boot 的 SELinux 进入问题，再验证这些服务是否能被正常调用。

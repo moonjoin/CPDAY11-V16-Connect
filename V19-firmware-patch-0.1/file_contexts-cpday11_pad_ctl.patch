@@ -1,0 +1,5 @@
+# 确保这些规则进入最终合并后的 file_contexts / file_contexts.bin
+/system_ext/bin/cpday11_pad_boot\.sh       u:object_r:cpday11_pad_ctl_exec:s0
+/system_ext/bin/cpday11_post_boot\.sh      u:object_r:cpday11_pad_ctl_exec:s0
+/system_ext/bin/cpday11_hwc_fix\.sh        u:object_r:cpday11_pad_ctl_exec:s0
+/system_ext/bin/cpday11_vcomm_watch\.sh    u:object_r:cpday11_pad_ctl_exec:s0

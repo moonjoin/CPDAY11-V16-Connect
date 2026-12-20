@@ -70,3 +70,13 @@ V18 已经自带网络驱动、虚拟基带和通信库。本版直接使用这�
 [反馈问题](https://github.com/moonjoin/CPDAY11-V16-Connect/issues)时请写明固件版本、配对手机型号、使用 Wi-Fi 还是移动数据，以及卡在哪一步。请隐去手机号、验证码、短信内容和设备标识，不要上传完整日志或个人备份。
 
 第三方固件及组件归原作者和各自权利人所有。
+
+
+## V19 固件补丁
+
+V19 原生通信共享仍有启动和网络判断问题。这里提供一份电脑验证过的固件源码补丁，供固件作者把通信启动、eth9/ovnet 网络恢复和 SELinux 权限直接合并进固件。
+
+- [V19 固件补丁 0.1](V19-firmware-patch-0.1/)
+- [源码 ZIP](V19-firmware-patch-0.1/CPDAY11-V19-firmware-patch-0.1-source.zip)
+
+这不是手机可直接刷入的 ZIP，需要在作者的固件环境中重新编译 system_ext、file_contexts.bin 和 SELinux policy。

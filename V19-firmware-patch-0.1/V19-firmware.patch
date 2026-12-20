@@ -1,0 +1,177 @@
+diff -ruN work/CPDAY11-firmware-compare/v19-live/bin/cpday11_vcomm_watch.sh work/CPDAY11-V19-firmware-patch/source-v19/bin/cpday11_vcomm_watch.sh
+--- work/CPDAY11-firmware-compare/v19-live/bin/cpday11_vcomm_watch.sh	2026-12-20 19:32:04
++++ work/CPDAY11-V19-firmware-patch/source-v19/bin/cpday11_vcomm_watch.sh	2026-12-20 19:43:14
+@@ -12,6 +12,17 @@
+     printf "" | timeout 3 /system/bin/settings get "$1" "$2" 2>/dev/null | tr -d '\r\n'
+ }
+ 
++# Accept all states that mean there is no usable physical SIM. Do not treat
++# READY/LOADED in either slot as no-SIM.
++no_physical_sim() {
++    case "$(getprop gsm.sim.state)" in
++        ABSENT|UNKNOWN|ABSENT,ABSENT|ABSENT,UNKNOWN|UNKNOWN,ABSENT|UNKNOWN,UNKNOWN|LOADED,ABSENT|LOADED,UNKNOWN)
++            return 0 ;;
++        *)
++            return 1 ;;
++    esac
++}
++
+ svc_state() {
+     getprop "init.svc.$1"
+ }
+@@ -40,11 +51,6 @@
+     [ "$#" = 2 ] || return 1
+     P2P_PEER=$1
+     P2P_MAC=$2
+-    if [ -x /system/bin/ss ]; then
+-        /system/bin/ss -tn 2>/dev/null | awk -v a="$P2P_LOCAL" -v b="$P2P_PEER" '
+-            function host(s){sub(/:[0-9]+$/,"",s);sub(/^\[::ffff:/,"",s);sub(/\]$/,"",s);return s}
+-            $1=="ESTAB" && host($4)==a && host($5)==b {n++} END{exit n<2}' || return 1
+-    fi
+     return 0
+ }
+ 
+@@ -80,10 +86,19 @@
+ 
+ network_ready() {
+     [ "$(get_setting system oplus.radio.data.share_available)" = "1" ] && return 0
+-    if [ "$(get_setting global oplus_virtual_data_share_type)" = "2" ] &&
+-       [ "$(get_setting global VCOMM_SHARE_NETWORK)" = "1" ] &&
+-       [ "$(get_setting global oplus_virtual_p2p_state)" = "1" ] &&
+-       [ -e /sys/class/net/eth9 ] &&
++
++    # V18 treated an active VirtualComm/P2P session as ready. V19 must not
++    # require type=2 because the working mobile-data path reports type=0.
++    share=$(get_setting global VCOMM_SHARE_NETWORK)
++    p2p=$(get_setting global oplus_virtual_p2p_state)
++    mode=$(get_setting global oplus_virtual_data_share_type)
++    if [ "$share" = "1" ] && [ "$p2p" = "1" ]; then
++        case "$mode" in
++            0|2|"") return 0 ;;
++        esac
++    fi
++
++    if [ -e /sys/class/net/eth9 ] &&
+        ip -d link show eth9 2>/dev/null | grep -q 'ovnet bind p2p-' &&
+        ip -o -4 addr show dev eth9 2>/dev/null | grep -q ' inet '; then
+         return 0
+@@ -94,9 +109,8 @@
+ LAST_PEER_KEY=""
+ 
+ repair_ovnet0() {
+-    local sim old prev action target src mac
+-    sim=$(getprop gsm.sim.state)
+-    case "$sim" in LOADED,ABSENT|LOADED,UNKNOWN) ;; *) return 0 ;; esac
++    local old prev action target src mac
++    no_physical_sim || return 0
+     [ -e /sys/class/net/ovnet0 ] || return 0
+     ip -o -4 addr show dev ovnet0 2>/dev/null | grep -q ' inet ' || return 0
+     [ "$(get_setting system key_virtual_modem_working)" = "true,false" ] || return 0
+@@ -126,7 +140,6 @@
+         *) return 0 ;;
+     esac
+ 
+-    data_client_connected || return 0
+     calls_idle || return 0
+ 
+     target="$P2P_DEV $P2P_PEER"
+@@ -150,7 +163,6 @@
+ ETH9_DEV=""
+ ETH9_PEER=""
+ ETH9_MISSES=0
+-ETH9_LAST_EVT=0
+ 
+ eth9_ifindex() {
+     cat /sys/class/net/eth9/ifindex 2>/dev/null
+@@ -168,25 +180,8 @@
+     ETH9_MISSES=0
+ }
+ 
+-eth9_recent_request() {
+-    local now
+-    now=$(date +%s)
+-    timeout 3 /system/bin/logcat -b main -b system -b radio -d -v epoch -s VirtualDataSlave:V 2>/dev/null |
+-        awk -v now="$now" '/VirtualDataSlave: *getOvnetV6Addr +failed! eth9[[:space:]]*$/ {
+-            t=int($1); if (t>0 && t<=now && now-t<25) event=t
+-        } END { if (event) printf "%.0f\n", event }'
+-}
+-
+-eth9_has_static_config() {
+-    timeout 3 /system/bin/dumpsys ethernet 2>/dev/null | grep -A1 'eth9: IP assignment: STATIC' | grep -q 'IP address .* Gateway .* DNS servers:'
+-}
+-
+-default_net_none() {
+-    [ "$(timeout 4 /system/bin/dumpsys connectivity 2>/dev/null | awk '/Active default network:/{print $NF}')" = "none" ]
+-}
+-
+ tick_eth9() {
+-    local sim mode share p2p demand link evt ep
++    local mode share p2p demand link ep
+     if [ -n "$ETH9_IDX" ]; then
+         if [ "$(eth9_ifindex)" != "$ETH9_IDX" ]; then
+             ETH9_IDX=""
+@@ -215,30 +210,28 @@
+         return 0
+     fi
+ 
+-    sim=$(getprop gsm.sim.state)
+-    case "$sim" in LOADED,ABSENT|LOADED,UNKNOWN) ;; *) return 0 ;; esac
++    no_physical_sim || return 0
+     [ ! -e /sys/class/net/eth9 ] && [ -e /sys/class/net/ovnet0 ] || return 0
+     [ -z "$(ip -o -4 addr show dev ovnet0 2>/dev/null)" ] || return 0
+     [ "$(get_setting global VCOMM_SHARE_NETWORK)" = "1" ] || return 0
+     [ "$(get_setting global oplus_virtual_p2p_state)" = "1" ] || return 0
+-    [ "$(get_setting global oplus_virtual_data_share_type)" = "0" ] || return 0
++    case "$(get_setting global oplus_virtual_data_share_type)" in
++        0|2|"") ;;
++        *) return 0 ;;
++    esac
+     [ "$(get_setting system key_virtual_modem_working)" = "true,false" ] || return 0
+     [ "$(get_setting system oplus.radio.data.share_available)" = "0" ] || return 0
+ 
+-    evt=$(eth9_recent_request)
+-    [ -n "$evt" ] && [ "$evt" -gt "$ETH9_LAST_EVT" ] || return 0
+     pick_p2p || return 0
+-    eth9_has_static_config || return 0
+-    default_net_none || return 0
+-    data_client_connected || return 0
+     calls_idle || return 0
+-
+-    ETH9_LAST_EVT="$evt"
+     ep="$P2P_DEV/$P2P_LOCAL/$P2P_PEER/$P2P_MAC"
+     sleep 1
+     pick_p2p || return 0
+     [ "$ep" = "$P2P_DEV/$P2P_LOCAL/$P2P_PEER/$P2P_MAC" ] || return 0
+-    [ "$(get_setting global oplus_virtual_data_share_type)" = "0" ] || return 0
++    case "$(get_setting global oplus_virtual_data_share_type)" in
++        0|2|"") ;;
++        *) return 0 ;;
++    esac
+     [ "$(get_setting system oplus.radio.data.share_available)" = "0" ] || return 0
+     [ ! -e /sys/class/net/eth9 ] && [ -z "$(ip -o -4 addr show dev ovnet0 2>/dev/null)" ] || return 0
+     calls_idle || return 0
+@@ -327,10 +320,9 @@
+     [ "$(svc_state cpday11_vril1)" = "running" ] || return 0
+     [ "$(svc_state cpday11_dmtp)" = "running" ] || return 0
+     [ "$(svc_state cpday11_widenet)" = "running" ] || return 0
+-    [ "$(getprop gsm.sim.state)" = "LOADED,ABSENT" ] || return 0
++    no_physical_sim || return 0
+     [ "$(get_setting system key_virtual_modem_working)" = "true,false" ] || return 0
+     network_ready || return 0
+-    data_client_connected || return 0
+     calls_idle || return 0
+ 
+     VIMS_TRIED=1
+diff -ruN work/CPDAY11-firmware-compare/v19-live/etc/selinux/system_ext_sepolicy.cil work/CPDAY11-V19-firmware-patch/source-v19/etc/selinux/system_ext_sepolicy.cil
+--- work/CPDAY11-firmware-compare/v19-live/etc/selinux/system_ext_sepolicy.cil	2026-12-20 19:32:05
++++ work/CPDAY11-V19-firmware-patch/source-v19/etc/selinux/system_ext_sepolicy.cil	2026-12-20 19:43:27
+@@ -29444,6 +29444,9 @@
+ 
+ (allow init cpday11_pad_ctl_exec (file (read getattr map execute open)))
+ (allow init cpday11_pad_ctl (process (transition)))
++;; V19 firmware patch: match CPDAY init transition permissions used by other CPDAY domains
++(allow init cpday11_pad_ctl (process (transition siginh rlimitinh)))
++(dontaudit init cpday11_pad_ctl (process (noatsecure)))
+ (typetransition init cpday11_pad_ctl_exec process cpday11_pad_ctl)
+ (allow cpday11_pad_ctl cpday11_pad_ctl_exec (file (read getattr map execute open entrypoint)))
+ (allow cpday11_pad_ctl init (fd (use)))

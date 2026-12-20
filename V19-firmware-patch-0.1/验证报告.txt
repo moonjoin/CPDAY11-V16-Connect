@@ -1,0 +1,15 @@
+CPDAY11 V19 固件补丁 0.1 电脑验证结果
+
+[通过] cpday11_vcomm_watch.sh POSIX shell 语法检查
+[通过] V19 vims_cmd 五个控制触发器仍在
+[通过] V19 watcher 不再包含 TCP>=2、VirtualDataSlave 日志、静态 eth9、default network none 硬门槛
+[通过] 无实体 SIM helper 已加入，支持 ABSENT,ABSENT / ABSENT,UNKNOWN / LOADED,ABSENT / LOADED,UNKNOWN
+[通过] cpday11_pad_ctl transition 规则各一条
+[通过] 四个脚本的 cpday11_pad_ctl_exec file_contexts 规则存在
+[通过] CIL 括号结构检查
+[通过] 无实体 SIM 状态测试，READY/READY、ABSENT/READY、LOADED/LOADED 均被拒绝
+[通过] 源码 ZIP 完整性检查
+
+[未做] 没有在手机上安装、重启或刷分区
+[未做] 没有 secilc，因此尚未完成最终编译版 SELinux policy 的编译验证
+[未做] 当前没有完整 V19 system_ext.img，因此尚未生成可刷镜像
