@@ -20,7 +20,7 @@ on property:sys.cpday11.start_vcomm=1
 - 之前所有模块版本（0.6.5 / 0.6.6 / r2 / r3 / r4）都是用 `setprop ctl.start` 逐个直接拉服务，**绕过了这个触发器**。全系列没有一处 `insmod`
 - 没有驱动 → 内核里没有 `ovnet` 这种网卡类型 → 谁都建不出 `ovnet0` / `eth9`，root 也不行
 
-这能一次解释实机看到的全部现象：P2P 组明明建好了（酷派 `192.168.49.1`、一加 `192.168.49.100`），但全程没有 `ovnet0` / `eth9`，`oplus_virtual_p2p_state` 一直是 0，`isP2Pconnect=false`；root 手工建 eth9 被拒。
+这能解释实机看到的主要现象：P2P 组明明建好了（酷派 `192.168.49.1`、一加 `192.168.49.100`），但全程没有 `ovnet0` / `eth9`，`oplus_virtual_p2p_state` 一直是 0，`isP2Pconnect=false`。当时手工建 eth9 失败，报错未记录，不能作为依据。
 
 ## 0.6.7 改了什么
 
