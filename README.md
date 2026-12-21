@@ -84,6 +84,17 @@ V19 原生通信共享仍有启动和网络判断问题。这里提供一份电�
 这不是手机可直接刷入的 ZIP，需要在作者的固件环境中重新编译 system_ext、file_contexts.bin 和 SELinux policy。
 
 
+## V19 模块 0.6.7-test（未实机验证）
+
+给已经升到 V19 的机器用的 KernelSU 模块测试版，只验证一个假设：V19 的 ovnet 内核驱动可能从未加载，导致建不出 `ovnet0` / `eth9`。
+
+- [模块说明、安装步骤与回传方式](V19-module-0.6.7-test/)
+- [KernelSU 模块](V19-module-0.6.7-test/CPDAY11-V19-Connect-0.6.7-test-KernelSU.zip)
+- [LSPosed 插件（临时测试签名）](V19-module-0.6.7-test/local.vtrace-0.6.4-v19-test.apk)
+
+这一版没有在任何真机上跑过，请按目录里的说明安装，并把 `diag.txt` 发回。配套插件是临时测试证书签名，安装前要先卸载旧的 `local.vtrace`。
+
+
 ## V17 → V18 系统 OTA
 
 本仓库也保存了一份已核验的 V17 → V18 官方增量 OTA 包。它是系统升级包，不是 KernelSU 模块。
