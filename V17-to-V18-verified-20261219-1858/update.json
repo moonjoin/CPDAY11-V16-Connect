@@ -1,0 +1,43 @@
+{
+  "latest_code": 18,
+  "version": "17.0.2 (v18)",
+  "changelog": "1. 完整修复免 Root 通信共享，平板无卡模式支持共享上网、接听来电和接收短信\n2. 新增听筒辅助双扬声器，外放立体声，正常通话和插耳机不受影响\n3. 修复手机模式锁屏来通知不亮屏的问题\n4. 修复手机模式 5 列桌面重启后布局错乱的问题\n5. 重做软件更新界面，回归 ColorOS 17 原版动态背景与胶囊进度条，本地安装移至右上角菜单\n6. 开启手机管家「久用保养」并恢复桌面图标\n7. 优化退出应用返回桌面后的滑动流畅度，大幅减少掉帧\n8. 手机模式新增「应用单独平板模式」（形态切换内设置），支持指定应用独立大屏布局及微信/QQ平板双登",
+  "deltas": [
+    {
+      "from_code": 15,
+      "url": "https://pub-0937b32deca843e5a36a86abea3a128f.r2.dev/cpday11_v15_to_v18_delta_ota.zip",
+      "offset": 41,
+      "size": 59022545,
+      "headers": [
+        "FILE_HASH=6WWKsMOZQYDB6Xe73nusiPxb+M9MqM0O8J7YoJ6KFG4=",
+        "FILE_SIZE=59022545",
+        "METADATA_HASH=vdrOHr5vlI5fwZuLpc8H/EC6i1vZc0aTaWljUWnPOFg=",
+        "METADATA_SIZE=128699"
+      ]
+    },
+    {
+      "from_code": 16,
+      "url": "https://pub-0937b32deca843e5a36a86abea3a128f.r2.dev/cpday11_v16_to_v18_delta_ota.zip",
+      "offset": 41,
+      "size": 39587904,
+      "headers": [
+        "FILE_HASH=PQZfkLK7ztEj7wgOmF3Q9R9rO/nFu0hZAxNgg15zKIE=",
+        "FILE_SIZE=39587904",
+        "METADATA_HASH=6AfGLizVw4gICnC7DAPRgABENpb8EHb+9FhkXT9RUuU=",
+        "METADATA_SIZE=128354"
+      ]
+    },
+    {
+      "from_code": 17,
+      "url": "https://pub-0937b32deca843e5a36a86abea3a128f.r2.dev/cpday11_v17_to_v18_delta_ota.zip",
+      "offset": 41,
+      "size": 22859182,
+      "headers": [
+        "FILE_HASH=c6r+o1PRPOvFFGan384RtQXE41i/T/Xhfp7rQlT8UQ0=",
+        "FILE_SIZE=22859182",
+        "METADATA_HASH=ME6qkJ75DuRBL68JUOFcYBfOCKmVKonWSTSf7SLDcfo=",
+        "METADATA_SIZE=126296"
+      ]
+    }
+  ]
+}

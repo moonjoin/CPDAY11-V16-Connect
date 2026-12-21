@@ -1,0 +1,53 @@
+{
+  "zip_sha256": "e85290a389e47fed6400aaf057d6a3fb5f294e48ffe553a0eac1104a113c530e",
+  "zip_bytes": 22859576,
+  "entries": [
+    "payload.bin",
+    "payload_properties.txt"
+  ],
+  "payload": {
+    "FILE_SIZE": "22859182",
+    "FILE_HASH": "c6r+o1PRPOvFFGan384RtQXE41i/T/Xhfp7rQlT8UQ0=",
+    "METADATA_SIZE": "126296",
+    "METADATA_HASH": "ME6qkJ75DuRBL68JUOFcYBfOCKmVKonWSTSf7SLDcfo="
+  },
+  "cert_sha256": "9ab5dbfb6719ab4d32f11f43730920fc344cdffebe0a10747c7208b430b0a4b6",
+  "verified": [
+    "zip_crc",
+    "properties",
+    "metadata_signature",
+    "payload_signature"
+  ],
+  "partitions": {
+    "product": {
+      "source": {
+        "size": 174657536,
+        "sha256": "05ee252342552a786321f7e031b85b50042a49d35d9afe9d96e4dd824eafe173"
+      },
+      "target": {
+        "size": 174669824,
+        "sha256": "388e28617339d303c662ba7e19e17eeed862a238acc4a8bf3ba39e36ad9b7c17"
+      }
+    },
+    "system_ext": {
+      "source": {
+        "size": 1165414400,
+        "sha256": "e8e23fc6d1ddc310c7dc139160594789308c8a0cd655e08ace100adf459a1fff"
+      },
+      "target": {
+        "size": 1167265792,
+        "sha256": "c90e50f3a8308de74a61a914406dd01dd3f615014740a5ab03c6d7de86c424b8"
+      }
+    },
+    "system": {
+      "source": {
+        "size": 6098178048,
+        "sha256": "8886caf5c8f682b890b404ec699f4b7da7119393c8cd961398be98be5bde75fe"
+      },
+      "target": {
+        "size": 6098280448,
+        "sha256": "fbe07c35f4c6fe9eb92bf3ad6c04a315b62879c3850f8f236df66e53ad19636a"
+      }
+    }
+  }
+}

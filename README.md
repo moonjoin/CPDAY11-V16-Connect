@@ -80,3 +80,10 @@ V19 原生通信共享仍有启动和网络判断问题。这里提供一份电�
 - [源码 ZIP](V19-firmware-patch-0.1/CPDAY11-V19-firmware-patch-0.1-source.zip)
 
 这不是手机可直接刷入的 ZIP，需要在作者的固件环境中重新编译 system_ext、file_contexts.bin 和 SELinux policy。
+
+
+## V17 → V18 系统 OTA
+
+本仓库也保存了一份已核验的 V17 → V18 官方增量 OTA 包。它是系统升级包，不是 KernelSU 模块。
+
+- [V17 → V18 OTA 说明与下载](V17-to-V18-verified-20261219-1858/)
