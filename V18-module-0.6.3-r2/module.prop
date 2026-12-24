@@ -1,0 +1,6 @@
+id=cpday11_connect18
+name=酷派阔直板 · V18 通信与投屏
+version=0.6.3-r2
+versionCode=64
+author=moonjoin
+description=仅限 V18 无实体卡平板模式。配合 0.6.3 插件。r2 在 0.6.3 基础上增加息屏释放后亮屏恢复：补回 ovnet0 的地址、netd 接口归属和 per-network 路由。插件未改。
