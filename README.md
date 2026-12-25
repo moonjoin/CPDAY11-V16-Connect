@@ -1,11 +1,12 @@
 # 酷派阔直板 CPDAY11 · ColorOS 17 跨屏互联
 
-在酷派阔直板上使用手机的网络、接收普通短信，也可以把手机画面投到酷派上，反控手机或放大全屏。**先看酷派的固件版本，再选安装包。** 仓库名保留了最早的 V16，当前提供三个版本。
+在酷派阔直板上使用手机的网络、接收普通短信，也可以把手机画面投到酷派上，反控手机或放大全屏。**先看酷派的固件版本，再选安装包。** 仓库名保留了最早的 V16，V21 用户请看 [0.7.1 自动加载版安装说明](V21.md)。
 
 > 需要从旧版本逐步升到 V18？先看 [V15 → V18 升级路径](V15-V18-升级路径.md)。
 
 | 酷派的固件 | 安装说明与下载 |
 | --- | --- |
+| **V21** | [安装说明](V21.md) · [下载 0.7.1 测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.7.1) · 配套插件仍是 0.7.0 |
 | **V18** | [下载 0.6.3 测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.3) · 按本页步骤安装 |
 | V17 | [V17 安装说明](V17.md) · [下载 0.6.1](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.1) |
 | V16 | [V16 安装说明](V16.md) · [下载 0.6.0-rc2](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.0-rc2) |
