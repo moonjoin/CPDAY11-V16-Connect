@@ -1,12 +1,12 @@
 # 酷派阔直板 CPDAY11 · ColorOS 17 跨屏互联
 
-在酷派阔直板上使用手机的网络、接收普通短信，也可以把手机画面投到酷派上，反控手机或放大全屏。**先看酷派的固件版本，再选安装包。** 仓库名保留了最早的 V16，V21 起的同底包用户请看 [0.8.0 自适应版安装和 OTA 更新指南](Adaptive-080.md)。
+在酷派阔直板上使用手机的网络、接收普通短信，也可以把手机画面投到酷派上，反控手机或放大全屏。**先看酷派的固件版本，再选安装包。** 仓库名保留了最早的 V16，V21 起的同底包用户请看 [0.8.1 自适应版安装和 OTA 更新指南](Adaptive-081.md)。
 
 > 需要从旧版本逐步升到 V18？先看 [V15 → V18 升级路径](V15-V18-升级路径.md)。
 
 | 酷派的固件 | 安装说明与下载 |
 | --- | --- |
-| **V21 起，同底包** | [以后系统怎么升](Adaptive-080.md) · [下载 0.8.0 自适应测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.8.0) · V21～V24 已离线校验，后续版本依文件判断，待真机验证 |
+| **V21 起，同底包** | [以后系统怎么升](Adaptive-081.md) · [下载 0.8.1 自适应测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.8.1) · V21～V25 已离线校验，后续版本依文件判断，待真机验证 |
 | V21 / V22 / V23 / V24 旧版 | [怎么更新系统和模块](V21-V24.md) · [下载 0.7.4 通用测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.7.4) · 已离线校验，待真机测试 |
 | V21 / V22 / V23 旧版 | [怎么更新系统和模块](V21-V23.md) · [下载 0.7.3 通用测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.7.3) · 已离线校验，待真机测试 |
 | V21 / V22 旧版 | [安装说明和实测结果](V21-V22.md) · [下载 0.7.2 通用测试版](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.7.2) · APK 和 ZIP 都要更新到 0.7.2 |
@@ -14,7 +14,7 @@
 | V17 | [V17 安装说明](V17.md) · [下载 0.6.1](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.1) |
 | V16 | [V16 安装说明](V16.md) · [下载 0.6.0-rc2](https://github.com/moonjoin/CPDAY11-V16-Connect/releases/tag/v0.6.0-rc2) |
 
-**已装 0.8.0 后再升系统**　先断开互联，关掉 KernelSU 和 LSPosed 中的通信模块，完整重启。用系统 OTA 升级，按提示重启。确认 Root 和框架正常后，若两个组件仍在，开回两处开关并完整重启。点「执行」查看结果。提示不匹配就停用并重启，等适配。
+**升级 V25 请换 ZIP。** 已装 0.8.0 APK 的保留它，只换 KernelSU ZIP 到 0.8.1。先断开互联，关掉 KernelSU 和 LSPosed 里的通信模块，完整重启。用系统 OTA 升级并按提示重启。确认 Root 和框架正常，开回插件，安装并启用新 ZIP，完整重启后点「执行」看结果。已在 V25 就跳过 OTA。
 
 **V22 + 0.7.2 实测**　无卡酷派搭配一加，重启后自动加载，移动数据上网、收短信、接听来电和双向通话都正常。V21 已通过 0.7.2 离线校验，实机验证的是 0.7.1。
 
